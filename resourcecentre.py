@@ -27,6 +27,13 @@ def count_available(items):
             count = count + 1
     return count
 
+def print_header(message):
+    print("")
+    print("==============================================")
+    
+    print(message)
+    print("==============================================")
+
 def menu():
     choice = -1
     # valid choices are 0 to 4 (0 = Quit)
@@ -44,16 +51,8 @@ def menu():
             print("Invalid choice, please enter again.\n")
     return choice
 
-
-def go():
-    choice = menu()
-    while choice != 0:
-
-        if choice == 1:
-            print("")
-            print("==============================================")
-            print("Add an item")
-            print("==============================================")
+def add_item():
+            print_header("Add an item")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
@@ -71,23 +70,16 @@ def go():
             else:
                 print("Invalid item type.")
 
-        elif choice == 2:
-            print("")
-            print("==============================================")
-            print("Display available items")
-            print("==============================================")
+def display_items():
+            print_header("Display available items")
             for i in cameras:
                 if i[2] == "Yes":
                     print(i[0], i[1])
             for i in laptops:
                 if i[2] == "Yes":
                     print(i[0], i[1])
-
-        elif choice == 3:
-            print("")
-            print("==============================================")
-            print("Loan an item")
-            print("==============================================")
+def loan_item():
+            print_header("Loan an item")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
@@ -118,12 +110,8 @@ def go():
                             print("Laptop", tag, "loaned out.")
             else:
                 print("Invalid item type.")
-
-        elif choice == 4:
-            print("")
-            print("==============================================")
-            print("Return an item")
-            print("==============================================")
+def return_item():
+            print_header("Return an item")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
@@ -144,16 +132,26 @@ def go():
                         print("Laptop", tag, "returned.")
             else:
                 print("Invalid item type.")
+def display_counts():
+            print("Cameras available:", count_available(cameras))
+            print("Laptops available:", count_available(laptops))
 
+def go():
+    choice = menu()
+    while choice != 0:
+        if choice == 1:
+            add_item()
+        elif choice == 2:
+            display_items()
+        elif choice == 3:
+            loan_item()
+        elif choice == 4:
+            return_item()
         elif choice == 5:
-            print("Cameras available:", count_available(c))
-            print("Laptops available:", count_available(l))
-            
+            display_counts()
         else:
             print("Invalid choice.")
-
         choice = menu()
-
     print("Good bye.")
 
 
